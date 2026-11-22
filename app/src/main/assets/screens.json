@@ -9,6 +9,10 @@
       "label": "Onboarding & KYC/AML"
     },
     {
+      "id": "banking",
+      "label": "Comptes bidevises"
+    },
+    {
       "id": "payments",
       "label": "Paiements & interopérabilité"
     }
@@ -161,14 +165,6 @@
           "required": "yes",
           "ui": "email",
           "placeholder": "nom@exemple.cd"
-        },
-        {
-          "t": "field",
-          "hint": "{{onb.password.hint}}",
-          "label": "{{onb.password.label}}",
-          "required": "yes",
-          "ui": "password",
-          "placeholder": "••••••••"
         },
         {
           "t": "check",
@@ -1001,6 +997,391 @@
               "text": "{{onb.status.open_account}}",
               "style": "primary",
               "to": "bank-accounts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank-accounts",
+      "group": "banking",
+      "title": "{{bank.accounts.screen_title}}",
+      "subtitle": "Écran « Mes comptes » — tableau de bord principal",
+      "chrome": "hub",
+      "tab": "accounts",
+      "blocks": [
+        {
+          "t": "greeting",
+          "hello": "Bonjour",
+          "name": "Mireille Kabuya",
+          "bell": true
+        },
+        {
+          "t": "balance",
+          "tag": "Équivalent consolidé (USD)",
+          "amount": "$ 1,248.60",
+          "sub": "IBAN Switsh · CD10 SWT 0001 2345 6789 01"
+        },
+        {
+          "t": "wallets",
+          "items": [
+            {
+              "cur": "USD",
+              "style": "badge-usd",
+              "label": "Dollar",
+              "amount": "$ 820.00"
+            },
+            {
+              "cur": "CDF",
+              "style": "badge-cdf",
+              "label": "Franc",
+              "amount": "628 400"
+            }
+          ]
+        },
+        {
+          "t": "quick",
+          "items": [
+            {
+              "icon": "send",
+              "label": "Envoyer",
+              "to": "pay-p2p"
+            },
+            {
+              "icon": "arrows",
+              "label": "Convertir",
+              "to": "pay-converter"
+            },
+            {
+              "icon": "qr",
+              "label": "Payer QR",
+              "to": "pay-merchant"
+            },
+            {
+              "icon": "plus",
+              "label": "Sous-compte",
+              "to": "bank-subaccount"
+            }
+          ]
+        },
+        {
+          "t": "sectionlink",
+          "text": "Transactions récentes",
+          "link": "Tout voir",
+          "to": "bank-history"
+        },
+        {
+          "t": "card",
+          "children": [
+            {
+              "t": "row",
+              "icon": "headset",
+              "title": "Kin Marché — Paiement NFC",
+              "sub": "Aujourd'hui, 14:32 · Commerce",
+              "trailing": {
+                "kind": "amount",
+                "text": "− $ 12.50",
+                "style": "neg"
+              }
+            },
+            {
+              "t": "row",
+              "lead": "JT",
+              "title": "Jonas Tshimanga — P2P",
+              "sub": "Hier, 09:14 · Virement reçu",
+              "trailing": {
+                "kind": "amount",
+                "text": "+ 50 000 CDF",
+                "style": "pos"
+              }
+            },
+            {
+              "t": "row",
+              "icon": "arrows",
+              "title": "Conversion USD → CDF",
+              "sub": "28 août · Taux 2 850",
+              "trailing": {
+                "kind": "amount",
+                "text": "− $ 30.00",
+                "style": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "text": "Sous-comptes & coffres"
+        },
+        {
+          "t": "card",
+          "children": [
+            {
+              "t": "row",
+              "card": true,
+              "icon": "piggy",
+              "tint": "accent",
+              "title": "Coffre — Loyer 2026",
+              "sub": "Objectif $ 600 · USD",
+              "trailing": {
+                "kind": "text",
+                "text": "$ 340",
+                "bold": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank-subaccount",
+      "group": "banking",
+      "title": "{{bank.subaccount.screen_title}}",
+      "subtitle": "Écran « Créer un sous-compte »",
+      "chrome": "sub",
+      "blocks": [
+        {
+          "t": "title",
+          "text": "Nouveau sous-compte"
+        },
+        {
+          "t": "subtitle",
+          "text": "Isolez une épargne ou un projet"
+        },
+        {
+          "t": "field",
+          "label": "Nom du sous-compte",
+          "required": "yes",
+          "ui": "text",
+          "placeholder": "Ex. Loyer 2026"
+        },
+        {
+          "t": "field",
+          "label": "Devise",
+          "required": "yes",
+          "ui": "select",
+          "options": [
+            "USD",
+            "CDF"
+          ]
+        },
+        {
+          "t": "field",
+          "label": "Objectif d'épargne",
+          "required": "no",
+          "ui": "text",
+          "placeholder": "Ex. Constituer une réserve loyer"
+        },
+        {
+          "t": "fieldrow",
+          "children": [
+            {
+              "t": "field",
+              "label": "Montant cible",
+              "required": "no",
+              "ui": "number",
+              "prefix": "$"
+            },
+            {
+              "t": "field",
+              "label": "Dotation initiale",
+              "required": "no",
+              "ui": "number",
+              "prefix": "$"
+            }
+          ]
+        },
+        {
+          "t": "notice",
+          "kind": "info",
+          "icon": "wallet",
+          "text": "Solde disponible du compte source : $ 820.00"
+        },
+        {
+          "t": "cta",
+          "children": [
+            {
+              "t": "button",
+              "text": "Créer le sous-compte",
+              "style": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank-history",
+      "group": "banking",
+      "title": "{{bank.history.screen_title}}",
+      "subtitle": "Écran « Historique des opérations »",
+      "chrome": "sub",
+      "blocks": [
+        {
+          "t": "title",
+          "text": "Historique"
+        },
+        {
+          "t": "segmented",
+          "options": [
+            "Toutes",
+            "USD",
+            "CDF"
+          ],
+          "active": 0
+        },
+        {
+          "t": "pills",
+          "options": [
+            "Ce mois",
+            "Carte",
+            "Virement",
+            "Change"
+          ],
+          "actives": [
+            0
+          ]
+        },
+        {
+          "t": "divider",
+          "text": "Aujourd'hui"
+        },
+        {
+          "t": "card",
+          "children": [
+            {
+              "t": "row",
+              "icon": "qr",
+              "title": "Kin Marché · Alimentation",
+              "sub": "14:32 · Kinshasa/Gombe · Solde après : $ 807.50",
+              "trailing": {
+                "kind": "amount",
+                "text": "− $ 12.50",
+                "style": "neg"
+              }
+            },
+            {
+              "t": "row",
+              "icon": "arrows",
+              "title": "Change USD → CDF · Taux 2 850",
+              "sub": "11:05 · Solde après : 628 400 CDF",
+              "trailing": {
+                "kind": "amount",
+                "text": "− $ 30.00",
+                "style": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "t": "divider",
+          "text": "Hier"
+        },
+        {
+          "t": "card",
+          "children": [
+            {
+              "t": "row",
+              "lead": "JT",
+              "title": "Jonas Tshimanga · P2P reçu",
+              "sub": "09:14 · Solde après : 578 400 CDF",
+              "trailing": {
+                "kind": "amount",
+                "text": "+ 50 000 CDF",
+                "style": "pos"
+              }
+            },
+            {
+              "t": "row",
+              "icon": "card",
+              "title": "Abonnement Standard",
+              "sub": "08:00 · Frais d'abonnement",
+              "trailing": {
+                "kind": "amount",
+                "text": "− $ 2.00",
+                "style": "neg"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank-statement",
+      "group": "banking",
+      "title": "{{bank.statement.screen_title}}",
+      "subtitle": "Écran « Générer un relevé »",
+      "chrome": "sub",
+      "blocks": [
+        {
+          "t": "title",
+          "text": "Générer un relevé"
+        },
+        {
+          "t": "subtitle",
+          "text": "Document officiel avec mentions légales RDC"
+        },
+        {
+          "t": "fieldrow",
+          "children": [
+            {
+              "t": "field",
+              "label": "Du",
+              "required": "yes",
+              "ui": "date"
+            },
+            {
+              "t": "field",
+              "label": "Au",
+              "required": "yes",
+              "ui": "date"
+            }
+          ]
+        },
+        {
+          "t": "field",
+          "label": "Devise du relevé",
+          "required": "yes",
+          "ui": "select",
+          "options": [
+            "Toutes",
+            "USD",
+            "CDF"
+          ]
+        },
+        {
+          "t": "field",
+          "label": "Format d'export",
+          "required": "yes",
+          "ui": "select",
+          "options": [
+            "PDF",
+            "CSV"
+          ]
+        },
+        {
+          "t": "field",
+          "label": "Langue du relevé",
+          "required": "no",
+          "ui": "select",
+          "options": [
+            "Français (par défaut)",
+            "Lingála",
+            "Kiswahili"
+          ]
+        },
+        {
+          "t": "notice",
+          "kind": "warn",
+          "icon": "alert",
+          "text": "Au-delà de 36 mois glissants, une validation de la conformité est requise."
+        },
+        {
+          "t": "cta",
+          "children": [
+            {
+              "t": "button",
+              "text": "Télécharger le relevé",
+              "style": "primary",
+              "icon": "download"
             }
           ]
         }

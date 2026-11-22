@@ -149,7 +149,7 @@ for(const sc of out){
   if(MENU[sc.id])sc.blocks.push({t:'section',text:MENU[sc.id][0]},{t:'card',children:MENU[sc.id][1]});
 }
 // Groups exported to the app; extend this list as more sections are implemented.
-const INCLUDE=['start','onboarding','payments'];
+const INCLUDE=['start','onboarding','banking','payments'];
 fs.mkdirSync('../../app/src/main/assets',{recursive:true});
 const A='../../app/src/main/';
 fs.writeFileSync(A+'assets/screens.json',JSON.stringify({groups:GROUPS.filter(g=>INCLUDE.includes(g.id)).map(g=>({id:g.id,label:g.label})),screens:out.filter(s=>INCLUDE.includes(s.group))}));

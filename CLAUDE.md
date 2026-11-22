@@ -1,10 +1,10 @@
-# Copilot instructions
+# Coding instructions
 
 ## General 
 All UI experience is described on application prototype directory "prototype"
 
 ## Code writing
-
+10
 ### Split into separate files:
 - Any large class, or one with real logic (a ViewModel, repository, service, or Activity/Fragment). Each gets its own file named after it.
 - Unrelated classes that just happen to be used in the same screen or feature.

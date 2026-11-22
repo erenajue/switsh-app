@@ -25,4 +25,7 @@
     <color name="error_highlight">#FEE2E2</color>
     <color name="usd">#0284C7</color>
     <color name="usd_highlight">#E0F2FE</color>
+    <color name="cdf">#0B6E5C</color>
+    <color name="cdf_highlight">#D6ECE4</color>
+    <color name="on_primary_muted">#CFE8DF</color>
 </resources>

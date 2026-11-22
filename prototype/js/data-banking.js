@@ -3,7 +3,7 @@
 SCREENS.push({
   id: 'bank-accounts',
   group: 'banking',
-  title: 'Mes comptes',
+  title: L('bank.accounts.screen_title', 'Mes comptes'),
   subtitle: 'Écran « Mes comptes » — tableau de bord principal',
   chrome: 'hub',
   tab: 'accounts',
@@ -67,7 +67,7 @@ SCREENS.push({
 SCREENS.push({
   id: 'bank-subaccount',
   group: 'banking',
-  title: 'Créer un sous-compte',
+  title: L('bank.subaccount.screen_title', 'Créer un sous-compte'),
   subtitle: 'Écran « Créer un sous-compte »',
   chrome: 'sub',
   meta: { br: ['BR-CB-03'], qc: ['QC-CB-02', 'QC-CB-03'], note: 'Le client peut créer, nommer et alimenter un sous-compte par devise, utilisable comme destination de virement interne.' },
@@ -96,7 +96,7 @@ SCREENS.push({
 SCREENS.push({
   id: 'bank-history',
   group: 'banking',
-  title: 'Historique des opérations',
+  title: L('bank.history.screen_title', 'Historique des opérations'),
   subtitle: 'Écran « Historique des opérations »',
   chrome: 'sub',
   meta: {
@@ -131,7 +131,7 @@ SCREENS.push({
 SCREENS.push({
   id: 'bank-statement',
   group: 'banking',
-  title: 'Générer un relevé',
+  title: L('bank.statement.screen_title', 'Générer un relevé'),
   subtitle: 'Écran « Générer un relevé »',
   chrome: 'sub',
   meta: { br: ['BR-CB-06'], qc: ['QC-CB-06'], note: 'Relevé exportable par période, incluant les mentions légales et informations d\'identification du client.' },

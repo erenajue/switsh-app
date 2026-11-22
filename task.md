@@ -10,7 +10,8 @@ Back-office, compliance-engine and infrastructure requirements (Domain 7, RBAC, 
 - [x] BR-ONB-01 Registration screen (phone, email, terms) calling `registerApplication` (`onb-inscription`)
 - [x] BR-ONB-01 SMS OTP screen verified with `verifyContact(PHONE)`; Resend re-issues the challenge on the same application (`onb-otp`)
 - [x] BR-ONB-01 Email verification screen (64-character code sent as the `token`) verified with `verifyContact(EMAIL)`; blocks progress to profile until completed (`onb-mail-otp`)
-- [ ] BR-ONB-01 Password field on the registration screen (spec lists it; not in the API request)
+- [ ] BR-ONB-01 Password field on the registration screen (temporarily hidden; not supported by the current API request)
+- [ ] BR-ONB-01 Re-enable password setup when the API supports a secure credential enrollment flow
 - [x] BR-ONB-02 PIN creation + confirmation (4 digits, trivial PINs rejected) (`onb-auth-security`)
 - [x] BR-ONB-02 Biometric activation (Face ID / fingerprint toggles) enabling biometric unlock at startup
 - [x] BR-ONB-02 PIN required to unlock once registered; onboarding restarts if no PIN was ever saved
@@ -34,13 +35,13 @@ Back-office, compliance-engine and infrastructure requirements (Domain 7, RBAC, 
 - [x] BR-AML-01..04 Display optional server-reported AML screening, ongoing-monitoring, risk, and decision outcomes on `onb-status`; missing/unrecognized values show unavailable (screening engine remains server-side)
 
 ## 2. Domain 2 — Core banking
-- [ ] BR-CB-01 CDF and USD wallets in a single profile
-- [ ] BR-CB-02 Show local banking identifier / IBAN
-- [ ] BR-CB-03 Theme-based sub-accounts and reserve vaults
-- [ ] BR-CB-04 Real-time history with currency and conversion rate
-- [ ] BR-CB-05 Merchant enrichment in history (name, category, location)
-- [ ] BR-CB-06 PDF and CSV account statements
-- [ ] BR-CB-07 Real-time and available balance
+- [x] BR-CB-01 Display the profile's USD and CDF wallets from `getAccounts`
+- [x] BR-CB-02 Show each wallet's API-provided local banking identifier / IBAN
+- [x] BR-CB-03 Create named, goal-based sub-accounts / reserve vaults through `createSubAccount` (app flow complete; server route remains planned)
+- [x] BR-CB-04 Query cursor-paginated operation history and refresh the first page every 30 seconds (app flow complete; `/v1/operations` remains planned)
+- [x] BR-CB-05 Display API-provided merchant name, category, location, currency, and conversion details (app flow complete; `/v1/operations` remains planned)
+- [x] BR-CB-06 Request statements, poll generation status, and save PDF/CSV downloads (app flow complete; `/v1/statements*` remains planned)
+- [x] BR-CB-07 Display API-provided ledger, held, available, and consolidated balances
 
 ## 3. Domain 3 — Cards
 - [ ] BR-CARD-01 Physical card request (Visa / Mastercard)

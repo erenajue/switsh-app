@@ -8,6 +8,7 @@ import com.switsh.app.model.ScreenRepository
 import com.switsh.app.screens.Navigator
 import com.switsh.app.screens.ScreenFragment
 import com.switsh.app.databinding.ActivityMainBinding
+import com.switsh.clients.AccountingApiClient
 import com.switsh.clients.OnboardingApiClient
 
 class MainActivity : AppCompatActivity(), Navigator {
@@ -19,6 +20,8 @@ class MainActivity : AppCompatActivity(), Navigator {
         private set
     override lateinit var onboardingApi: OnboardingApiClient
         private set
+    override lateinit var accountingApi: AccountingApiClient
+        private set
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +32,15 @@ class MainActivity : AppCompatActivity(), Navigator {
                 ?.takeIf(String::isNotBlank)
                 ?: appState.getOrGenerateOnboardingAccessToken()
         }, allowInsecureHttp = true) // REMOVE BEFORE FLIGHT: remove this opt-in and require HTTPS.
+        accountingApi = AccountingApiClient(
+            API_BASE_URL,
+            clientTokenProvider = {
+                appState.onboardingAccessToken
+                    ?.takeIf(String::isNotBlank)
+                    ?: appState.getOrGenerateOnboardingAccessToken()
+            },
+            allowInsecureHttp = true,
+        )
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         if (savedInstanceState == null) reset("start-splash")
@@ -52,6 +64,7 @@ class MainActivity : AppCompatActivity(), Navigator {
 
     override fun onDestroy() {
         onboardingApi.close()
+        accountingApi.close()
         appState.close()
         super.onDestroy()
     }

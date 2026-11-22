@@ -11,7 +11,6 @@ SCREENS.push({
   fields: [
     F({ label: 'Numéro de téléphone', specType: 'Texte / MSISDN', ui: 'tel', required: 'yes', prefix: '+243', placeholder: '9XX XXX XXX', hint: 'Format RDC +243 + 9 chiffres ; unique en base' }),
     F({ label: 'Adresse e-mail', specType: 'Texte / e-mail', ui: 'email', required: 'yes', placeholder: 'nom@exemple.cd', hint: 'Format RFC 5322 ; unique en base' }),
-    F({ label: 'Mot de passe', specType: 'Texte masqué', ui: 'password', required: 'yes', hint: 'Min. 8 caractères, majuscule + chiffre + caractère spécial' }),
     F({ label: 'Consentement CGU/CGV', specType: 'Case à cocher', ui: 'checkbox', required: 'yes', hint: 'Doit être cochée pour poursuivre' }),
   ],
   qcList: [
@@ -26,7 +25,6 @@ SCREENS.push({
       <div class="hint">${L('onb.phone.hint', 'Format RDC +243 suivi de 9 chiffres')}</div>
     </div>
     ${renderField(F({ label: L('onb.email.label', 'Adresse e-mail'), ui: 'email', required: 'yes', fieldId: 'email', placeholder: 'nom@exemple.cd' }))}
-    ${renderField(F({ label: L('onb.password.label', 'Mot de passe'), ui: 'password', required: 'yes', hint: L('onb.password.hint', 'Min. 8 caractères, majuscule, chiffre, caractère spécial') }))}
     <div class="checkline checked" data-field="termsAccepted" style="margin:var(--space-4) 0;">
       <div class="box">${ICONS.check}</div>
       <span>${L('onb.terms.accept', 'J\'accepte les')} <a href="#">${L('onb.terms.conditions', 'Conditions générales')}</a> ${L('onb.terms.and', 'et la')} <a href="#">${L('onb.terms.privacy', 'Politique de confidentialité')}</a> Switsh.</span>

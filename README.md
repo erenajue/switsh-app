@@ -12,7 +12,7 @@ The app is being rebuilt from this starting point. Other screens and navigation 
 
 ## Notes
 
-This is a UI prototype. It does not include live banking integrations, authentication flows, or transaction processing.
+The app combines a prototype-driven UI with onboarding and accounting API clients. Banking screens use server-returned account data; no sample balances or transaction records are substituted when an API request fails.
 
 ## Onboarding API client
 
@@ -66,6 +66,12 @@ When the API supplies an `amlAssessment`, the same screen displays localized ini
 ## KYC transaction limit
 
 The P2P payment demo blocks a transfer when it exceeds the displayed remaining monthly KYC limit and explains that it was not sent; the dialog links to verification status. Until a payment API provides authoritative limit and rejection data, the displayed USD 1,180 remaining limit and USD/CDF conversion rate (2,850) are explicitly demo placeholders, not production limits.
+
+## Core banking
+
+The Accounts screen loads the customer's USD/CDF wallets, local IBANs, ledger/held/available balances, and consolidated reference-currency balance through `AccountingApiClient.getAccounts`. Each wallet card (`AccountsDashboard`) nests that currency's sub-accounts with their progress toward the target, and a USD/CDF filter narrows the list; amounts are formatted by `AccountDisplayFormatter`. Operation history is fetched from the API, cursor-paginated, and refreshed from the first page every 30 seconds while its screen is visible; returned FX and merchant details are displayed without locally inferring missing values.
+
+Named savings sub-accounts are submitted with `createSubAccount`. Statement generation is polled for up to 30 seconds, with a manual retry option; ready PDF/CSV files are saved through Android's document picker. The accounting API contract currently marks sub-account creation, operation history, and statement routes as planned, so those actions will report the server's error until the corresponding service routes are deployed.
 
 ## Unlock
 

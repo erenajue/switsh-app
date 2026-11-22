@@ -263,6 +263,7 @@ open class ScreenFragment : Fragment(), RenderActions {
                 screenId == "start-splash" -> SplashFragment()
                 group == "start" -> StartFragment()
                 group == "onboarding" -> OnboardingFragment()
+                group == "banking" -> BankingFragment()
                 group == "payments" -> PaymentsFragment()
                 else -> ScreenFragment()
             }

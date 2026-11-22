@@ -46,4 +46,32 @@ class ScreenLabelsTest {
         assertEquals("Create your account", english.blocks.first().text)
         assertEquals("{{onb.registration.screen_title}}", source.title)
     }
+
+    @Test
+    fun bankingFragmentLabelsExistForEverySupportedLanguage() {
+        val source = listOf("BankingFragment.kt", "AccountsDashboard.kt")
+            .joinToString("\n") { File("src/main/java/com/switsh/app/screens/$it").readText() }
+        val keys = Regex("""label\("((?:bank\.)[a-z0-9_.-]+)"""")
+            .findAll(source)
+            .map { it.groupValues[1] }
+            .toSet()
+
+        assertTrue(keys.isNotEmpty())
+        assertTrue("Missing banking labels: ${keys - ScreenLabels.keys}", keys.all { it in ScreenLabels.keys })
+        listOf("fr", "en", "ln", "kg", "lua", "sw").forEach { language ->
+            keys.forEach { key ->
+                val value = ScreenLabels.resolve("{{$key}}", language)
+                assertFalse("Unresolved banking label '$key' for '$language'", value!!.contains("{{"))
+            }
+        }
+    }
+
+    @Test
+    fun bankingScreenTitlesUseLocalizedLabels() {
+        val catalog = File("src/main/assets/screens.json").reader().use {
+            com.google.gson.Gson().fromJson(it, ScreenCatalog::class.java)
+        }
+        assertEquals("My accounts", ScreenLabels.localize(catalog.find("bank-accounts")!!, "en").title)
+        assertEquals("Historia ya miamala", ScreenLabels.localize(catalog.find("bank-history")!!, "sw").title)
+    }
 }
