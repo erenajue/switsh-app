@@ -1,5 +1,7 @@
 package com.switsh.clients
 
+import com.switsh.app.domains.onboarding.*
+import com.switsh.app.domains.onboarding.api.OnboardingApiClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
@@ -29,9 +31,46 @@ class OnboardingApiClientTest {
             RegisterRequest("+243999999999", "a@b.c", "fr-CD", TermsRequest("1", "1", true)),
         )
         assertEquals(ApplicationState.DRAFT, res.state)
+        assertEquals("https://api.example.com/v1/applications", seen!!.url.toString())
         assertEquals("Bearer tok", seen!!.headers[HttpHeaders.Authorization])
         assertNotNull(seen!!.headers["Idempotency-Key"])
         assertNotNull(seen!!.headers["X-Correlation-Id"])
+    }
+
+    @Test
+    fun getApplicationMapsVerificationStateAndTier() = runTest {
+        val engine = MockEngine {
+            respond(
+                """{"applicationId":"app-1","state":"MANUAL_REVIEW","complianceStatus":"REVIEW_REQUIRED","kycTier":"TIER_2"}""",
+                HttpStatusCode.OK,
+                json,
+            )
+        }
+        val client = OnboardingApiClient("https://api.example.com", { "tok" }, engine)
+        val application = client.getApplication("app-1")
+
+        assertEquals(ApplicationState.MANUAL_REVIEW, application.state)
+        assertEquals(ComplianceStatus.REVIEW_REQUIRED, application.complianceStatus)
+        assertEquals(KycTier.TIER_2, application.kycTier)
+    }
+
+    @Test
+    fun getApplicationMapsOptionalAmlAssessment() = runTest {
+        val engine = MockEngine {
+            respond(
+                """{"applicationId":"app-1","amlAssessment":{"screeningStatus":"MATCH_CONFIRMED","ongoingStatus":"REVIEW_REQUIRED","riskLevel":"HIGH","decision":"MANUAL_REVIEW"}}""",
+                HttpStatusCode.OK,
+                json,
+            )
+        }
+        val client = OnboardingApiClient("https://api.example.com", { "tok" }, engine)
+        val assessment = client.getApplication("app-1").amlAssessment
+
+        assertNotNull(assessment)
+        assertEquals("MATCH_CONFIRMED", assessment?.screeningStatus)
+        assertEquals("REVIEW_REQUIRED", assessment?.ongoingStatus)
+        assertEquals("HIGH", assessment?.riskLevel)
+        assertEquals("MANUAL_REVIEW", assessment?.decision)
     }
 
     @Test
@@ -66,5 +105,48 @@ class OnboardingApiClientTest {
         } catch (e: IllegalArgumentException) {
             assertTrue(true)
         }
+    }
+
+    @Test
+    fun allowsCleartextRemoteHostWhenExplicitlyEnabled() {
+        OnboardingApiClient("http://192.168.1.25:8080", { "t" }, allowInsecureHttp = true)
+    }
+
+    @Test
+    fun uploadDocumentResolvesMemorySchemeToBaseUrl() = runTest {
+        var seen: HttpRequestData? = null
+        val engine = MockEngine { req ->
+            seen = req
+            respond("", HttpStatusCode.OK)
+        }
+        val client = OnboardingApiClient(
+            "http://localhost:8080",
+            { "tok" },
+            engine,
+            allowInsecureHttp = true
+        )
+        val session = UploadSessionView(uploadUrl = "memory://upload/session123")
+        client.uploadDocument(session, byteArrayOf(1, 2, 3), "image/jpeg")
+        assertEquals("http://localhost:8080/upload/session123", seen!!.url.toString())
+        assertEquals("Bearer tok", seen!!.headers[HttpHeaders.Authorization])
+    }
+
+    @Test
+    fun uploadDocumentPreservesExternalHttpsUrlWithoutAuthHeader() = runTest {
+        var seen: HttpRequestData? = null
+        val engine = MockEngine { req ->
+            seen = req
+            respond("", HttpStatusCode.OK)
+        }
+        val client = OnboardingApiClient(
+            "http://localhost:8080",
+            { "tok" },
+            engine,
+            allowInsecureHttp = true
+        )
+        val session = UploadSessionView(uploadUrl = "https://s3.amazonaws.com/bucket/file.jpg")
+        client.uploadDocument(session, byteArrayOf(1, 2, 3), "image/jpeg")
+        assertEquals("https://s3.amazonaws.com/bucket/file.jpg", seen!!.url.toString())
+        assertTrue(seen!!.headers[HttpHeaders.Authorization] == null)
     }
 }
