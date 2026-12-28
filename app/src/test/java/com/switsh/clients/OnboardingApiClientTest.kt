@@ -1,6 +1,7 @@
 package com.switsh.clients
 
 import com.switsh.app.domains.onboarding.*
+import com.switsh.app.domains.onboarding.api.OnboardingApiClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
@@ -118,7 +119,12 @@ class OnboardingApiClientTest {
             seen = req
             respond("", HttpStatusCode.OK)
         }
-        val client = OnboardingApiClient("http://localhost:8080", { "tok" }, engine, allowInsecureHttp = true)
+        val client = OnboardingApiClient(
+            "http://localhost:8080",
+            { "tok" },
+            engine,
+            allowInsecureHttp = true
+        )
         val session = UploadSessionView(uploadUrl = "memory://upload/session123")
         client.uploadDocument(session, byteArrayOf(1, 2, 3), "image/jpeg")
         assertEquals("http://localhost:8080/upload/session123", seen!!.url.toString())
@@ -132,7 +138,12 @@ class OnboardingApiClientTest {
             seen = req
             respond("", HttpStatusCode.OK)
         }
-        val client = OnboardingApiClient("http://localhost:8080", { "tok" }, engine, allowInsecureHttp = true)
+        val client = OnboardingApiClient(
+            "http://localhost:8080",
+            { "tok" },
+            engine,
+            allowInsecureHttp = true
+        )
         val session = UploadSessionView(uploadUrl = "https://s3.amazonaws.com/bucket/file.jpg")
         client.uploadDocument(session, byteArrayOf(1, 2, 3), "image/jpeg")
         assertEquals("https://s3.amazonaws.com/bucket/file.jpg", seen!!.url.toString())

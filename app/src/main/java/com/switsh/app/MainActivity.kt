@@ -8,8 +8,8 @@ import com.switsh.app.model.ScreenRepository
 import com.switsh.app.screens.Navigator
 import com.switsh.app.screens.ScreenFragment
 import com.switsh.app.databinding.ActivityMainBinding
-import com.switsh.clients.AccountingApiClient
-import com.switsh.clients.OnboardingApiClient
+import com.switsh.app.domains.accounting.api.AccountingApiClient
+import com.switsh.app.domains.onboarding.api.OnboardingApiClient
 
 class MainActivity : AppCompatActivity(), Navigator {
 

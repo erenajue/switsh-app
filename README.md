@@ -17,7 +17,7 @@ The app combines a prototype-driven UI with onboarding and accounting API client
 ## Onboarding API client
 
 `com.switsh.clients.OnboardingApiClient` (Ktor + OkHttp + Gson) implements the operations described in
-`app/src/main/java/com/switsh/clients/onboarding-api.yml`.
+`app/src/main/java/com/switsh/app/domains/onboarding/api/onboarding-api.yml`.
 
 - A `tokenProvider: suspend () -> String` supplies a short-lived (≤ 7 min) bearer token for each request.
 - Requests use 10-second connect, request, and socket timeouts; HTTPS is enforced except for loopback hosts.
@@ -31,7 +31,7 @@ This project is provided as a prototype for educational and design demonstration
 ## Onboarding API client
 
 `com.switsh.clients.OnboardingApiClient` (Ktor + OkHttp + Gson) implements every operation of
-`app/src/main/java/com/switsh/clients/onboarding-api.yml`.
+`app/src/main/java/com/switsh/app/domains/onboarding/api/onboarding-api.yml`.
 
 - Constructed with a `tokenProvider: suspend () -> String`, called on every request (tokens are short-lived, ≤ 7 min) and sent as `Authorization: Bearer`.
 - 10 s connect/request/socket timeouts; HTTPS enforced (HTTP only for loopback hosts).

@@ -12,6 +12,7 @@ import com.switsh.app.domains.accounting.StatementCreate
 import com.switsh.app.domains.accounting.StatementCurrency
 import com.switsh.app.domains.accounting.StatementFormat
 import com.switsh.app.domains.accounting.CurrencyFilter
+import com.switsh.app.domains.accounting.api.AccountingApiClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
@@ -125,7 +126,11 @@ class AccountingApiClientTest {
             devServiceName = "switsh-onboarding",
             engine = MockEngine { request ->
                 seen = request
-                respond("""{"service":"switsh-onboarding","dev_auth":true}""", HttpStatusCode.OK, json)
+                respond(
+                    """{"service":"switsh-onboarding","dev_auth":true}""",
+                    HttpStatusCode.OK,
+                    json
+                )
             },
         )
 

@@ -1,4 +1,4 @@
-package com.switsh.clients
+package com.switsh.app.domains.accounting.api
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder

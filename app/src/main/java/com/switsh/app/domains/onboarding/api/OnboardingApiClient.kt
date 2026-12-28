@@ -1,6 +1,7 @@
-package com.switsh.clients
+package com.switsh.app.domains.onboarding.api
 
 import com.google.gson.Gson
+import android.util.Log
 import com.switsh.app.domains.onboarding.ApplicationView
 import com.switsh.app.domains.onboarding.ChallengeView
 import com.switsh.app.domains.onboarding.ContactResultView
@@ -19,7 +20,6 @@ import com.switsh.app.domains.onboarding.RegisterRequest
 import com.switsh.app.domains.onboarding.UploadSessionRequest
 import com.switsh.app.domains.onboarding.UploadSessionView
 import com.switsh.app.domains.onboarding.VerifyContactRequest
-import android.util.Log
 import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.call.body
@@ -46,6 +46,7 @@ import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.gson.gson
 import java.net.URI
+import java.net.URLEncoder
 import java.util.UUID
 
 /**
@@ -335,7 +336,8 @@ class OnboardingApiClient(
         val status = response.status.value
         throw when (kind) {
             Kind.PROBLEM -> OnboardingApiException(
-                status, problem = runCatching { gson.fromJson(text, Problem::class.java) }.getOrNull(),
+                status,
+                problem = runCatching { gson.fromJson(text, Problem::class.java) }.getOrNull(),
             )
             Kind.LEGACY -> OnboardingApiException(
                 status,
@@ -346,7 +348,7 @@ class OnboardingApiClient(
         }
     }
 
-    private fun seg(value: String) = java.net.URLEncoder.encode(value, "UTF-8").replace("+", "%20")
+    private fun seg(value: String) = URLEncoder.encode(value, "UTF-8").replace("+", "%20")
     private fun newKey() = UUID.randomUUID().toString()
 
     private data class LegacyErrorBody(val error: String? = null)

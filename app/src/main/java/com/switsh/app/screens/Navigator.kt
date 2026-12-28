@@ -2,8 +2,8 @@ package com.switsh.app.screens
 
 import com.switsh.app.model.AppState
 import com.switsh.app.model.ScreenCatalog
-import com.switsh.clients.AccountingApiClient
-import com.switsh.clients.OnboardingApiClient
+import com.switsh.app.domains.accounting.api.AccountingApiClient
+import com.switsh.app.domains.onboarding.api.OnboardingApiClient
 
 /** Navigation and shared state offered by the host activity to every screen fragment. */
 interface Navigator {
